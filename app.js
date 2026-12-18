@@ -3,6 +3,8 @@ const track = document.querySelector('.work-track');
 
 if (track) {
   const cards = [...track.querySelectorAll('.work-card')];
+  const workLinks = cards.map((card) => card.querySelector('.card-link')?.getAttribute('href'));
+  const positionKey = `portfolio-work-position:${workLinks.join('|')}`;
   const prev = document.querySelector('[data-direction="prev"]');
   const next = document.querySelector('[data-direction="next"]');
   const number = document.querySelector('[data-current]');
@@ -30,7 +32,7 @@ if (track) {
     progress.style.transform = `translateX(${current * 100}%)`;
 
     try {
-      sessionStorage.setItem('portfolio-work-position', String(track.scrollLeft));
+      sessionStorage.setItem(positionKey, String(track.scrollLeft));
     } catch {}
   }
 
@@ -60,7 +62,7 @@ if (track) {
 
   try {
     if (location.hash === '#work')
-      track.scrollLeft = Number(sessionStorage.getItem('portfolio-work-position')) || 0;
+      track.scrollLeft = Number(sessionStorage.getItem(positionKey)) || 0;
   } catch {}
 
   update();
