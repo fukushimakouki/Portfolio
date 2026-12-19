@@ -353,6 +353,14 @@
   transform: scale(1.035);
 }
 
+.visual-monochrome {
+  background: #111214;
+}
+
+.visual-monochrome img {
+  object-fit: contain;
+}
+
 .visual-night .visual-title {
   font-family: var(--serif);
   font-style: italic;
